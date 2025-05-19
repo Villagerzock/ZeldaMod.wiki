@@ -3,6 +3,9 @@
 The Datadriven Registry System allows for easily adding Datadriven Registries, you just need to Specify a Serializer and a Type,
 Example
 
+> For further inspection these Classes can be found at [net.villagerzock.projektarbeit.example](https://github.com/Villagerzock/ZeldaMod/tree/master/src/main/java/net/villagerzock/projektarbeit/example)
+
+
 ExampleDatadrivenRegistry.java
 ```java
 import net.villagerzock.projektarbeit.registry.dataDrivenRegistry.IHaveASerializerAndType;
@@ -86,8 +89,5 @@ public class ExampleSerializer implements ISerializer<ExampleDatadrivenRegistry>
     }
 }
 ```
-
-> For further inspection these Classes can be found at [net.villagerzock.projektarbeit.example](https://github.com/Villagerzock/ZeldaMod/tree/master/src/main/java/net/villagerzock/projektarbeit/example)
-
 
 
