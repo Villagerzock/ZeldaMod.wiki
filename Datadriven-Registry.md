@@ -4,7 +4,8 @@ The Datadriven Registry System allows for easily adding Datadriven Registries, y
 Example
 
 ExampleDatadrivenRegistry.java
-`import net.villagerzock.projektarbeit.registry.dataDrivenRegistry.IHaveASerializerAndType;
+```java
+import net.villagerzock.projektarbeit.registry.dataDrivenRegistry.IHaveASerializerAndType;
 import net.villagerzock.projektarbeit.registry.dataDrivenRegistry.ISerializer;
 import net.villagerzock.projektarbeit.registry.dataDrivenRegistry.IType;
 
@@ -31,7 +32,59 @@ public class ExampleDatadrivenRegistry implements IHaveASerializerAndType<Exampl
         // Returning the Global Type Instance
         return ExampleType.INSTANCE;
     }
-} 
-}`
+}
+```
+
+ExampleType.java
+```java
+import net.villagerzock.projektarbeit.registry.dataDrivenRegistry.ISerializer;
+import net.villagerzock.projektarbeit.registry.dataDrivenRegistry.IType;
+
+public class ExampleType implements IType<ExampleDatadrivenRegistry> {
+    public static final ExampleType INSTANCE = new ExampleType();
+    @Override
+    public ISerializer<ExampleDatadrivenRegistry> getSerializer() {
+        return ExampleSerializer.INSTANCE;
+    }
+
+    @Override
+    public boolean shouldSendToClient() {
+        return false;
+    }
+}
+```
+
+ExampleSerializer.java
+
+```java
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import net.minecraft.network.PacketByteBuf;
+import net.villagerzock.projektarbeit.registry.dataDrivenRegistry.ISerializer;
+
+public class ExampleSerializer implements ISerializer<ExampleDatadrivenRegistry> {
+    public static final ExampleSerializer INSTANCE = new ExampleSerializer();
+    @Override
+    public void write(ExampleDatadrivenRegistry object, PacketByteBuf byteBuf) {
+        // Writing a String into the ByteBuf
+        byteBuf.writeString(object.getName());
+    }
+
+    @Override
+    public ExampleDatadrivenRegistry read(JsonElement jsonElement) {
+        // Making a JsonObject from the JspnElement, this can also be a JsonArray, it just specifies the Base Type of the File
+        JsonObject jsonObject = jsonElement.getAsJsonObject();
+        // Reading the Name from the JsonObject and constructing an ExampleDatadrivenRegistry Object out of it
+        return new ExampleDatadrivenRegistry(jsonObject.get("name").getAsString());
+    }
+
+    @Override
+    public ExampleDatadrivenRegistry read(PacketByteBuf packetByteBuf) {
+        // Reading the Name from the ByteBuf and constructing an ExampleDatadrivenRegistry Object out of it
+        return new ExampleDatadrivenRegistry(packetByteBuf.readString());
+    }
+}
+```
+
 
 
