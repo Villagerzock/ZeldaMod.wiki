@@ -1,1 +1,5 @@
-#KeyBinding Options
+# KeyBinding Options
+## Added in 0.0.5 Alpha
+
+There is a Class called TypedKeyBinding which can be used to Specify Custom Error rules in the Controls Screen, you get Access to the Current Binding aka. this and the Other Binding, the one that may conflicts. returning true sets it as Conflicting returning false sets it as not Conflicting.
+Currently added there are to Inheritors the UIKeyBinding which has as Class<Screen> as T and doesnt have any additional checks and the AbilityKeyBinding which has Ability as T and also doesnt have any additional checks. There is also a default check for if the Type of 2 KeyBindings is equal which mean for the UIKeyBinding it checks if the Screen specified in Binding A is equal to the Screen Specified in Binding B allowing for Multiple KeyBindings having the Same key without showing it as Conflicting
