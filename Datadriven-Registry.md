@@ -49,6 +49,7 @@ public class ExampleType implements IType<ExampleDatadrivenRegistry> {
 
     @Override
     public boolean shouldSendToClient() {
+        // Return True if you want your Registry to be sent to the Client, if false you can leave the methods With PacketByteBufs in the Serializer empty
         return false;
     }
 }
